@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: var(--font-hind-siliguri), sans-serif;
+
+    --color-primary: #10b981;
+    /* Emerald 500 */
+    --color-secondary: #3b82f6;
+    /* Blue 500 */
+    --color-dark: #0f172a;
+    /* Slate 900 */
+    --color-darker: #020617;
+    /* Slate 950 */
+    --color-light: #f8fafc;
+
+    --animate-scroll: scroll 30s linear infinite;
+    --animate-float: float 6s ease-in-out infinite;
+
+    @keyframes scroll {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #10b981;
+}
+
+@layer utilities {
+
+    /* Glassmorphism Effect */
+    .glass {
+        background: rgba(15, 23, 42, 0.95);
+        /* Much darker/solid (Slate 900 at 95%) */
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: none !important;
+        /* Force remove border */
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .gradient-text {
+        background: linear-gradient(to right, #10b981, #3b82f6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+/* Tech Card Specific Styles */
+.tech-card {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.tech-card:hover {
+    background: rgba(30, 41, 59, 0.9);
+    border-color: var(--hover-color);
+    box-shadow: 0 0 20px var(--hover-glow);
+    transform: translateY(-5px);
+}
+
+body {
+    background-color: var(--color-darker);
+    color: var(--color-light);
+    font-family: var(--font-hind-siliguri), sans-serif !important;
+    /* Explicitly set font */
+}
