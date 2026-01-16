@@ -8,22 +8,22 @@ import Testimonials from "@/components/Testimonials";
 import Technologies from "@/components/Technologies";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import Team from "@/components/Team";
 
 export default function Home() {
   return (
-    <>
+    <main className="min-h-screen bg-darker overflow-x-hidden">
       <Navbar />
-      <main>
-        <Hero />
-        <Services />
-        <Portfolio />
-        <Process />
-        <About />
-        <Testimonials />
-        <Technologies />
-        <Contact />
-      </main>
+      <Hero />
+      <Services />
+      <About />
+      <Process />
+      <Portfolio />
+      <Technologies />
+      <Team />
+      <Testimonials />
+      <Contact />
       <Footer />
-    </>
+    </main>
   );
 }
